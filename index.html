@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HYDROSERV — Artisan plombier et pisciniste dans le Golfe de Saint-Tropez depuis 2017. Installation sanitaire, dépannage, chauffage, entretien piscine. Appelez Damien : 07 72 30 49 16">
+  <meta name="keywords" content="plombier Saint-Tropez, pisciniste Golfe Saint-Tropez, dépannage plomberie Var, entretien piscine Saint-Tropez, HYDROSERV">
+  <meta property="og:title" content="HYDROSERV — Plombier & Pisciniste Golfe de Saint-Tropez">
+  <meta property="og:description" content="Artisan plombier et pisciniste depuis 2017. Qualité et satisfaction garanties. 07 72 30 49 16">
+  <meta property="og:type" content="website">
+  <title>HYDROSERV — Plombier & Pisciniste | Golfe de Saint-Tropez</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --teal: #1A7A8A;
+      --teal-dark: #0f5a67;
+      --teal-light: #e8f4f6;
+      --teal-mid: #2a9aae;
+      --orange: #E07820;
+      --orange-light: #fef3e8;
+      --orange-dark: #c0611a;
+      --dark: #0d1b2a;
+      --dark-mid: #1e3348;
+      --text: #2c3e50;
+      --text-light: #5a6a7a;
+      --white: #ffffff;
+      --cream: #f8fafb;
+      --border: #dde8ed;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(13, 27, 42, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.3s ease;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: 0.55rem 1.3rem !important;
+      border-radius: 4px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--orange-dark) !important; color: var(--white) !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--dark);
+      padding: 1.5rem 2rem;
+      gap: 1.2rem;
+    }
+    .mobile-menu a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .mobile-menu.open { display: flex; }
+
+    /* ===== HERO ===== */
+    #accueil {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 50%, #0d3d4d 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(26,122,138,0.18) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(224,120,32,0.1) 0%, transparent 40%),
+        radial-gradient(circle at 60% 80%, rgba(26,122,138,0.12) 0%, transparent 40%);
+    }
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-wave {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(26,122,138,0.2);
+      border: 1px solid rgba(26,122,138,0.4);
+      color: var(--teal-mid);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--teal-mid);
+      border-radius: 50%;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--orange);
+    }
+    .hero-subtitle {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--orange);
+      color: var(--white);
+      padding: 0.9rem 1.8rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--orange-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(224,120,32,0.35);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 1.8rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.06);
+    }
+    .hero-trust {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .trust-item .icon { color: var(--teal-mid); font-size: 1rem; }
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero-card-title .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+    .hero-services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+    .hero-service-tag {
+      background: rgba(26,122,138,0.15);
+      border: 1px solid rgba(26,122,138,0.25);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.78rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .hero-stat-row {
+      display: flex;
+      gap: 1rem;
+    }
+    .hero-stat {
+      flex: 1;
+      text-align: center;
+    }
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--orange);
+      display: block;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 500;
+    }
+
+    /* ===== SECTIONS COMMON ===== */
+    section { padding: 6rem 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      color: var(--text-light);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 560px;
+      font-weight: 300;
+    }
+
+    /* ===== SERVICES ===== */
+    #services { background: var(--cream); }
+    .services-header { text-align: center; margin-bottom: 3.5rem; }
+    .services-header .section-subtitle { margin: 0 auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-mid));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+      transform-origin: left;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      border-color: var(--teal-light);
+      box-shadow: 0 12px 40px rgba(26,122,138,0.12);
+      transform: translateY(-4px);
+    }
+    .service-card.piscine::before {
+      background: linear-gradient(90deg, var(--orange), #f4a044);
+    }
+    .service-card.piscine:hover {
+      border-color: #fde8cc;
+      box-shadow: 0 12px 40px rgba(224,120,32,0.12);
+    }
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .service-icon.teal { background: var(--teal-light); }
+    .service-icon.orange { background: var(--orange-light); }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+    }
+    .service-desc {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .services-cta {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    /* ===== À PROPOS ===== */
+    #apropos { background: var(--white); }
+    .apropos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .apropos-visual {
+      position: relative;
+    }
+    .apropos-card-main {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--teal-dark) 100%);
+      border-radius: 20px;
+      padding: 3rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .apropos-card-main::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(224,120,32,0.15);
+    }
+    .apropos-initial {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .apropos-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 1.5rem;
+    }
+    .apropos-sig {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--orange);
+    }
+    .apropos-float {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--orange);
+      border-radius: 14px;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 8px 32px rgba(224,120,32,0.3);
+    }
+    .apropos-float-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--white);
+      display: block;
+      line-height: 1;
+    }
+    .apropos-float-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .apropos-content { padding-right: 1rem; }
+    .values-list {
+      list-style: none;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .values-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .value-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--teal-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+    .value-text h4 {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--dark);
+      margin-bottom: 0.2rem;
+    }
+    .value-text p {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      line-height: 1.5;
+      font-weight: 300;
+    }
+
+    /* ===== ZONE ===== */
+    #zone { background: var(--dark); padding: 5rem 0; }
+    .zone-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .zone-content .section-title { color: var(--white); }
+    .zone-content .section-tag { color: var(--teal-mid); }
+    .zone-subtitle {
+      color: rgba(255,255,255,0.55);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+    .communes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+    .commune-tag {
+      background: rgba(26,122,138,0.15);
+      border: 1px solid rgba(26,122,138,0.3);
+      color: rgba(255,255,255,0.75);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.4rem 0.9rem;
+      border-radius: 100px;
+    }
+    .map-container {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      height: 380px;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ===== AVIS ===== */
+    #avis { background: var(--cream); }
+    .avis-header { text-align: center; margin-bottom: 3rem; }
+    .stars-display {
+      display: flex;
+      justify-content: center;
+      gap: 0.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .star { color: #f59e0b; font-size: 1.2rem; }
+    .avis-score {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
+    .avis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .avis-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.8rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    .avis-card:hover {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      transform: translateY(-3px);
+    }
+    .avis-stars { display: flex; gap: 0.2rem; margin-bottom: 1rem; }
+    .avis-text {
+      color: var(--text);
+      font-size: 0.925rem;
+      line-height: 1.65;
+      font-weight: 300;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+    .avis-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .avis-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .avis-name {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--dark);
+    }
+    .avis-location {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      background: linear-gradient(135deg, var(--dark) 0%, #0d3d4d 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 70% 50%, rgba(26,122,138,0.2) 0%, transparent 60%);
+    }
+    .contact-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info .section-title { color: var(--white); }
+    .contact-info .section-tag { color: var(--teal-mid); }
+    .contact-desc {
+      color: rgba(255,255,255,0.55);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .contact-method:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(26,122,138,0.4);
+    }
+    .contact-method-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-method-text { flex: 1; }
+    .contact-method-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.4);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .contact-method-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .contact-form-wrapper {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .form-subtitle {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      outline: none;
+      transition: border-color 0.2s ease;
+      appearance: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--teal-mid); }
+    .form-group select option { background: var(--dark); color: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      width: 100%;
+      background: var(--orange);
+      color: var(--white);
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover {
+      background: var(--orange-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(224,120,32,0.35);
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      color: var(--white);
+    }
+    .form-success .check {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    /* ===== FLOATING CALL BUTTON ===== */
+    .float-call {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      background: var(--orange);
+      color: var(--white);
+      width: 62px; height: 62px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(224,120,32,0.45);
+      transition: all 0.2s ease;
+      animation: pulse-ring 2s infinite;
+    }
+    .float-call:hover {
+      transform: scale(1.1);
+      background: var(--orange-dark);
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(224,120,32,0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(224,120,32,0); }
+      100% { box-shadow: 0 0 0 0 rgba(224,120,32,0); }
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #07111b;
+      padding: 2.5rem 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .footer-logo span { color: var(--orange); }
+    .footer-copy {
+      color: rgba(255,255,255,0.3);
+      font-size: 0.82rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ===== URGENCE BANNER ===== */
+    .urgence-banner {
+      background: linear-gradient(90deg, var(--orange-dark), var(--orange));
+      padding: 0.7rem 0;
+      text-align: center;
+      position: relative;
+      z-index: 1001;
+    }
+    .urgence-banner p {
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .urgence-banner a {
+      color: var(--white);
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    /* ===== DIVIDERS ===== */
+    .wave-divider {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .avis-grid { grid-template-columns: repeat(2, 1fr); }
+      .zone-inner { gap: 2.5rem; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding-top: 7rem;
+      }
+      .hero-visual { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .apropos-grid { grid-template-columns: 1fr; }
+      .apropos-visual { margin-bottom: 1rem; }
+      .apropos-float { position: static; margin-top: 1rem; display: inline-block; }
+      .zone-inner { grid-template-columns: 1fr; }
+      .map-container { height: 280px; }
+      .avis-grid { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .float-call { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- URGENCE BANNER -->
+  <div class="urgence-banner">
+    <p>🔧 Dépannage disponible rapidement — <a href="tel:0772304916">Appelez le 07 72 30 49 16</a></p>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#accueil" class="nav-logo">HYDRO<span>SERV</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#apropos">À Propos</a></li>
+        <li><a href="#avis">Avis</a></li>
+        <li><a href="#zone">Zone</a></li>
+        <li><a href="#contact" class="nav-cta">📞 Devis Gratuit</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#services" onclick="closeMobile()">Services</a>
+      <a href="#apropos" onclick="closeMobile()">À Propos</a>
+      <a href="#avis" onclick="closeMobile()">Avis Clients</a>
+      <a href="#zone" onclick="closeMobile()">Zone d'intervention</a>
+      <a href="#contact" onclick="closeMobile()" style="color:var(--orange);font-weight:700;">📞 Devis Gratuit</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="accueil">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">📍 Golfe de Saint-Tropez · Var</div>
+        <h1 class="hero-title">
+          Votre artisan<br>
+          <em>plombier &amp; pisciniste</em><br>
+          de confiance
+        </h1>
+        <p class="hero-subtitle">
+          Depuis 2017, Damien intervient dans tout le Golfe de Saint-Tropez pour vos travaux de plomberie et l'entretien de vos piscines. Qualité et satisfaction garanties à chaque intervention.
+        </p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn-primary">✉️ Devis gratuit</a>
+          <a href="tel:0772304916" class="btn-secondary">📞 07 72 30 49 16</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><span class="icon">✅</span> Artisan certifié</div>
+          <div class="trust-item"><span class="icon">⭐</span> Clients satisfaits</div>
+          <div class="trust-item"><span class="icon">🚗</span> Déplacement rapide</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-title">
+            <div class="dot"></div>
+            Services Plomberie
+          </div>
+          <div class="hero-services-grid">
+            <div class="hero-service-tag">🔧 Installation sanitaire</div>
+            <div class="hero-service-tag">🚨 Dépannage urgent</div>
+            <div class="hero-service-tag">🔥 Chauffage</div>
+            <div class="hero-service-tag">💧 Recherche de fuites</div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-title">
+            <div class="dot" style="background:var(--teal-mid)"></div>
+            Services Piscine
+          </div>
+          <div class="hero-services-grid">
+            <div class="hero-service-tag">🏊 Entretien piscine</div>
+            <div class="hero-service-tag">⚙️ Réseau hydraulique</div>
+            <div class="hero-service-tag">🛠️ Équipements</div>
+            <div class="hero-service-tag">❄️ Hivernage</div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-stat-row">
+            <div class="hero-stat">
+              <span class="hero-stat-num">8+</span>
+              <span class="hero-stat-label">Ans d'expérience</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">2</span>
+              <span class="hero-stat-label">Expertises métier</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">1</span>
+              <span class="hero-stat-label">Artisan dédié</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,70 L0,70 Z" fill="#f8fafb"/>
+    </svg>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header reveal">
+        <div class="section-tag">Nos prestations</div>
+        <h2 class="section-title">Plomberie &amp; Piscine,<br>deux expertises à votre service</h2>
+        <p class="section-subtitle">Une intervention soignée, un devis clair, un résultat qui dure. C'est l'engagement de Damien à chaque mission.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal" style="transition-delay:0.05s">
+          <div class="service-icon teal">🔧</div>
+          <div class="service-name">Installation Sanitaire</div>
+          <p class="service-desc">Pose et remplacement de votre plomberie : salles de bain, WC, cuisine, évier, douche italienne. Travaux soignés et garantis.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.1s">
+          <div class="service-icon teal">🚨</div>
+          <div class="service-name">Dépannage Urgent</div>
+          <p class="service-desc">Fuite d'eau, canalisation bouchée, robinetterie défectueuse ? Damien intervient rapidement pour stopper les dégâts.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.15s">
+          <div class="service-icon teal">🔥</div>
+          <div class="service-name">Chauffage</div>
+          <p class="service-desc">Installation et entretien de chaudières, radiateurs, planchers chauffants. Confort thermique toute l'année.</p>
+        </div>
+        <div class="service-card piscine reveal" style="transition-delay:0.2s">
+          <div class="service-icon orange">💧</div>
+          <div class="service-name">Recherche de Fuites</div>
+          <p class="service-desc">Détection précise des fuites invisibles, sur réseau enterré ou apparent, sans destruction inutile de votre intérieur.</p>
+        </div>
+        <div class="service-card piscine reveal" style="transition-delay:0.25s">
+          <div class="service-icon orange">🏊</div>
+          <div class="service-name">Entretien Piscine</div>
+          <p class="service-desc">Entretien régulier, hivernage, remise en eau, équilibrage de l'eau. Votre piscine reste impeccable toute la saison.</p>
+        </div>
+        <div class="service-card piscine reveal" style="transition-delay:0.3s">
+          <div class="service-icon orange">⚙️</div>
+          <div class="service-name">Réseau Hydraulique &amp; Équipements</div>
+          <p class="service-desc">Création de réseau hydraulique, installation de pompes, filtres, robots, éclairage LED et systèmes de traitement.</p>
+        </div>
+      </div>
+
+      <div class="services-cta reveal">
+        <a href="#contact" class="btn-primary">Demander un devis gratuit →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE DIVIDER -->
+  <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;background:#f8fafb">
+    <path d="M0,0 C480,50 960,0 1440,50 L1440,50 L0,50 Z" fill="#ffffff"/>
+  </svg>
+
+  <!-- À PROPOS -->
+  <section id="apropos">
+    <div class="container">
+      <div class="apropos-grid">
+        <div class="apropos-visual reveal-left">
+          <div class="apropos-card-main">
+            <div class="apropos-initial">D</div>
+            <p class="apropos-quote">
+              « Mon objectif est de garantir la qualité et la satisfaction de mes clients à chaque intervention. N'hésitez pas à me contacter afin de trouver des solutions adaptées à vos besoins. »
+            </p>
+            <div class="apropos-sig">— Damien, fondateur d'HYDROSERV</div>
+          </div>
+          <div class="apropos-float">
+            <span class="apropos-float-num">2017</span>
+            <span class="apropos-float-label">En activité depuis</span>
+          </div>
+        </div>
+
+        <div class="apropos-content reveal">
+          <div class="section-tag">Qui sommes-nous</div>
+          <h2 class="section-title">Un artisan local,<br>à votre écoute</h2>
+          <p style="color:var(--text-light);font-size:1rem;line-height:1.75;font-weight:300;margin-bottom:0.5rem;">
+            HYDROSERV, c'est Damien — artisan plombier et pisciniste implanté dans le Golfe de Saint-Tropez depuis 2017. Une double expertise rare qui vous permet de confier vos projets de plomberie et vos piscines à un seul interlocuteur de confiance.
+          </p>
+          <ul class="values-list">
+            <li>
+              <div class="value-icon">🎯</div>
+              <div class="value-text">
+                <h4>Qualité sans compromis</h4>
+                <p>Chaque intervention est réalisée avec soin, les bons matériaux et les bonnes techniques pour un résultat durable.</p>
+              </div>
+            </li>
+            <li>
+              <div class="value-icon">🤝</div>
+              <div class="value-text">
+                <h4>Relation de confiance</h4>
+                <p>Devis transparent, délais respectés, et Damien vous explique clairement ce qu'il fait et pourquoi.</p>
+              </div>
+            </li>
+            <li>
+              <div class="value-icon">⚡</div>
+              <div class="value-text">
+                <h4>Réactivité</h4>
+                <p>Une urgence ne peut pas attendre. Damien se rend disponible et intervient au plus vite dans votre secteur.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONE D'INTERVENTION -->
+  <section id="zone">
+    <div class="container">
+      <div class="zone-inner">
+        <div class="zone-content reveal">
+          <div class="section-tag">Zone de service</div>
+          <h2 class="section-title" style="color:white">Golfe de Saint-Tropez<br>&amp; environs</h2>
+          <p class="zone-subtitle">HYDROSERV intervient dans toutes les communes du Golfe de Saint-Tropez et ses alentours. Une intervention locale = une réponse rapide.</p>
+          <div class="communes-grid">
+            <span class="commune-tag">Saint-Tropez</span>
+            <span class="commune-tag">Grimaud</span>
+            <span class="commune-tag">Sainte-Maxime</span>
+            <span class="commune-tag">Cogolin</span>
+            <span class="commune-tag">Ramatuelle</span>
+            <span class="commune-tag">La Croix-Valmer</span>
+            <span class="commune-tag">Cavalaire</span>
+            <span class="commune-tag">Le Lavandou</span>
+            <span class="commune-tag">Gassin</span>
+            <span class="commune-tag">Plan-de-la-Tour</span>
+          </div>
+          <a href="tel:0772304916" class="btn-primary">📞 Vérifier mon secteur</a>
+        </div>
+        <div class="map-container reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d90705.38!2d6.5!3d43.27!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12cefb05fed55555%3A0x4d64e4aa1df6d12f!2sSaint-Tropez!5e0!3m2!1sfr!2sfr!4v1680000000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Zone d'intervention HYDROSERV — Golfe de Saint-Tropez">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVIS -->
+  <section id="avis">
+    <div class="container">
+      <div class="avis-header reveal">
+        <div class="section-tag">Témoignages</div>
+        <h2 class="section-title">Ce que disent nos clients</h2>
+        <div class="stars-display">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="avis-score">Artisan reconnu dans le Golfe de Saint-Tropez</p>
+      </div>
+      <div class="avis-grid">
+        <div class="avis-card reveal" style="transition-delay:0.05s">
+          <div class="avis-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="avis-text">« Damien est intervenu rapidement pour une fuite importante. Très professionnel, travail soigné et prix honnête. Je le recommande sans hésiter pour tous travaux de plomberie dans le secteur. »</p>
+          <div class="avis-author">
+            <div class="avis-avatar">M</div>
+            <div>
+              <div class="avis-name">Marie-Claire B.</div>
+              <div class="avis-location">Saint-Tropez</div>
+            </div>
+          </div>
+        </div>
+        <div class="avis-card reveal" style="transition-delay:0.1s">
+          <div class="avis-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="avis-text">« Excellent pisciniste ! Damien entretient notre piscine depuis deux saisons maintenant. Toujours ponctuel, consciencieux, et notre eau est parfaitement équilibrée. Un vrai professionnel. »</p>
+          <div class="avis-author">
+            <div class="avis-avatar" style="background:linear-gradient(135deg,var(--orange),#f4a044)">P</div>
+            <div>
+              <div class="avis-name">Philippe &amp; Isabelle R.</div>
+              <div class="avis-location">Ramatuelle</div>
+            </div>
+          </div>
+        </div>
+        <div class="avis-card reveal" style="transition-delay:0.15s">
+          <div class="avis-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="avis-text">« Intervention rapide pour le remplacement de notre chauffe-eau. Damien a géré tout de A à Z : devis, commande, pose. Très bon contact, je n'hésiterai pas à le rappeler. »</p>
+          <div class="avis-author">
+            <div class="avis-avatar" style="background:linear-gradient(135deg,#1e7e4e,#27ae60)">A</div>
+            <div>
+              <div class="avis-name">Antoine F.</div>
+              <div class="avis-location">Grimaud</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE DIVIDER -->
+  <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;background:#f8fafb">
+    <path d="M0,50 C480,0 960,50 1440,0 L1440,0 L0,0 Z" fill="#f8fafb"/>
+  </svg>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-info reveal-left">
+          <div class="section-tag">Contact</div>
+          <h2 class="section-title">Parlons de<br>votre projet</h2>
+          <p class="contact-desc">Décrivez-moi votre besoin, je vous réponds dans les plus brefs délais avec un devis clair et sans engagement.</p>
+          <div class="contact-methods">
+            <a href="tel:0772304916" class="contact-method">
+              <div class="contact-method-icon">📞</div>
+              <div class="contact-method-text">
+                <span class="contact-method-label">Téléphone</span>
+                <span class="contact-method-value">07 72 30 49 16</span>
+              </div>
+              <span style="color:rgba(255,255,255,0.3);font-size:1.2rem">→</span>
+            </a>
+            <div class="contact-method" style="cursor:default">
+              <div class="contact-method-icon" style="background:var(--teal)">📍</div>
+              <div class="contact-method-text">
+                <span class="contact-method-label">Zone</span>
+                <span class="contact-method-value">Golfe de Saint-Tropez, Var</span>
+              </div>
+            </div>
+            <div class="contact-method" style="cursor:default">
+              <div class="contact-method-icon" style="background:var(--teal)">🕐</div>
+              <div class="contact-method-text">
+                <span class="contact-method-label">Disponibilité</span>
+                <span class="contact-method-value">Lun–Sam · Réponse rapide</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper reveal">
+          <div class="form-title">Demande de devis gratuit</div>
+          <div class="form-subtitle">Réponse sous 24h garantie ✓</div>
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+              <label for="nom">Votre nom</label>
+              <input type="text" id="nom" name="nom" placeholder="Jean Dupont" required>
+            </div>
+            <div class="form-group">
+              <label for="tel">Téléphone</label>
+              <input type="tel" id="tel" name="tel" placeholder="06 00 00 00 00" required>
+            </div>
+            <div class="form-group">
+              <label for="service">Type de besoin</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Choisissez votre besoin…</option>
+                <optgroup label="Plomberie">
+                  <option value="installation">Installation sanitaire</option>
+                  <option value="depannage">Dépannage urgent</option>
+                  <option value="chauffage">Chauffage</option>
+                  <option value="fuite">Recherche de fuite</option>
+                </optgroup>
+                <optgroup label="Piscine">
+                  <option value="entretien">Entretien piscine</option>
+                  <option value="hydraulique">Réseau hydraulique</option>
+                  <option value="equipements">Installation équipements</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Votre message (optionnel)</label>
+              <textarea id="message" name="message" placeholder="Décrivez votre besoin en quelques mots…"></textarea>
+            </div>
+            <button type="submit" class="form-submit">Envoyer ma demande →</button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <span class="check">✅</span>
+            <div class="form-title">Demande envoyée !</div>
+            <p style="color:rgba(255,255,255,0.55);margin-top:0.5rem;font-size:0.9rem">Damien vous rappelle très prochainement au numéro indiqué.</p>
+          </div>
+          <p style="color:rgba(255,255,255,0.2);font-size:0.75rem;text-align:center;margin-top:1rem">
+            🔒 Vos données restent confidentielles et ne sont jamais partagées.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING CALL BUTTON (mobile) -->
+  <a href="tel:0772304916" class="float-call" aria-label="Appeler HYDROSERV">📞</a>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">HYDRO<span>SERV</span></div>
+      <p class="footer-copy">© 2025 HYDROSERV — Damien · Artisan plombier &amp; pisciniste · Golfe de Saint-Tropez</p>
+      <ul class="footer-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // ===== HAMBURGER =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // ===== SCROLL REVEAL =====
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ===== ACTIVE NAV =====
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 100) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.style.color = '';
+        if (link.getAttribute('href') === '#' + current) {
+          link.style.color = 'white';
+        }
+      });
+    });
+
+    // ===== FORM SUBMIT =====
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+      // Collect data for mailto fallback
+      const nom = document.getElementById('nom').value;
+      const tel = document.getElementById('tel').value;
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value;
+      const body = encodeURIComponent(
+        `Nom: ${nom}\nTéléphone: ${tel}\nService: ${service}\nMessage: ${message}`
+      );
+      // Open mailto as fallback (works on GitHub Pages without backend)
+      window.location.href = `mailto:contact@hydroserv.fr?subject=Demande de devis - ${service}&body=${body}`;
+      // Show success message
+      form.style.display = 'none';
+      success.style.display = 'block';
+    }
+
+    // ===== SMOOTH SCROLL for nav links =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
